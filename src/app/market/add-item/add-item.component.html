@@ -1,0 +1,30 @@
+<div class="form-wrapper">
+
+  <h2>Add Market Item</h2>
+
+  <label>Item Name</label>
+  <input [(ngModel)]="item.name" placeholder="e.g Rice" />
+
+  <label>Category</label>
+  <select [(ngModel)]="item.category">
+    <option *ngFor="let c of categories">{{ c }}</option>
+  </select>
+
+  <label>Quantity</label>
+  <input type="number" [(ngModel)]="item.quantity" (input)="calculateTotal()" />
+
+  <label>Unit</label>
+  <select [(ngModel)]="item.unit">
+    <option *ngFor="let u of units">{{ u }}</option>
+  </select>
+
+  <label>Price</label>
+  <input type="number" [(ngModel)]="item.price" (input)="calculateTotal()" />
+
+  <div class="preview">
+    Total: ₦{{ item.total }}
+  </div>
+
+  <button (click)="addItem()">Add Item</button>
+
+</div>

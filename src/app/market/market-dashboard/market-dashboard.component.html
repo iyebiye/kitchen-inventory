@@ -1,0 +1,120 @@
+<div class="market-wrapper">
+
+  <header>
+    <h2>Market List Dashboard</h2>
+    <p>Track your kitchen inventory in real time</p>
+
+    <div class="total">
+      Grand Total: ₦{{ format(getGrandTotal()) }} 
+    </div>
+  </header>
+
+  <div class="categories">
+
+    <div class="category">
+      <h3>Staples</h3>
+      <p>Total: ₦{{ format(getCategoryTotal('Staples')) }}</p>
+    </div>
+
+    <div class="category">
+      <h3>Proteins</h3>
+      <p>Total: ₦{{ format(getCategoryTotal('Proteins')) }}</p>
+    </div>
+
+    <div class="category">
+      <h3>Cooking Ingredients</h3>
+      <p>Total: ₦{{ format(getCategoryTotal('Cooking Ingredients')) }}</p>
+    </div>
+
+    <div class="category">
+      <h3>Household</h3>
+      <p>Total: ₦{{ format(getCategoryTotal('Household')) }}</p>
+    </div>
+
+  </div>
+
+  <hr />
+
+  <h3>Items</h3>
+
+  <div *ngIf="items.length === 0">
+    No items added yet.
+  </div>
+
+  <button routerLink="/add-item">+ Add Item</button>
+
+  <ul>
+    <li *ngFor="let item of items" class="item-row">
+
+  <div>
+    <strong>{{ item.name }}</strong>
+    <small>({{ item.category }})</small>
+  </div>
+
+  <div>
+    {{ item.quantity }} {{ item.unit }}
+  </div>
+
+  <div>
+    ₦{{ format(item.total) }}
+  </div>
+
+  <div class="actions">
+
+    <button (click)="toggleStock(item)">
+      {{ item.inStock ? 'Mark Out of Stock' : 'Restock' }}
+    </button>
+
+    <button (click)="editPrice(item)">
+      Edit Price
+    </button>
+
+  </div>
+
+</li>
+  </ul>
+
+
+<hr />
+
+<h3>🛒 Shopping List (Out of Stock Items)</h3>
+
+<div *ngIf="getShoppingList().length === 0">
+  All items are in stock 🎉
+</div>
+
+<ul>
+  <li *ngFor="let item of getShoppingList()">
+    <strong>{{ item.name }}</strong>
+    - {{ item.quantity }} {{ item.unit }}
+    - ₦{{ format(item.total) }}
+  </li>
+</ul>
+
+<button (click)="showMarketList = !showMarketList">
+  Generate Market List
+</button>
+
+<div *ngIf="showMarketList">
+
+  <h3>🧺 Market Trip List</h3>
+
+  <div *ngFor="let category of (getGroupedShoppingList() | keyvalue)">
+
+    <h4>{{ category.key }}</h4>
+
+    <ul>
+      <li *ngFor="let item of category.value">
+        {{ item.name }} - {{ item.quantity }} {{ item.unit }}
+        - ₦{{ format(item.total) }}
+      </li>
+    </ul>
+
+  </div>
+
+  <button (click)="exportPDF()">Export PDF</button>
+    <button (click)="exportExcel()">Export Excel</button>
+
+</div>
+
+</div>

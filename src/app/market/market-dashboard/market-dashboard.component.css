@@ -1,0 +1,43 @@
+.total {
+  margin-top: 10px;
+  padding: 10px;
+  background: #0f766e;
+  color: white;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 0;
+}
+
+li {
+  list-style: none;
+  padding: 8px;
+  background: #f3f4f6;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.item-row small {
+  display: block;
+  font-size: 11px;
+  color: gray;
+}
+
+.actions button {
+  margin-left: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+}

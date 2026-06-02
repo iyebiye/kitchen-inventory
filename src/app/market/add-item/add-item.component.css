@@ -1,0 +1,48 @@
+.form-wrapper {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  font-family: Arial;
+}
+
+h2 {
+  color: #0f766e;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #115e59;
+}
+
+.preview {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
